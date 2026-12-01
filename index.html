@@ -11,8 +11,7 @@
 </head>
 <body>
 
-  <!-- Elemente decorative discrete pe fundal -->
-  <div class="fundal-muzical" aria-hidden="true">
+  <div class="fundal-decor" aria-hidden="true">
     <span class="nota n1">♪</span>
     <span class="nota n2">♫</span>
     <span class="nota n3">𝄞</span>
@@ -21,83 +20,78 @@
     <span class="nota n6">♫</span>
   </div>
 
-  <!-- Buton meniu cu trei liniute + panou -->
-  <div id="meniu-wrapper">
-    <button id="meniu-btn" type="button" aria-label="Deschide meniul" aria-expanded="false">
+  <div id="meniu-container">
+    <button id="meniu-btn" type="button" aria-label="Meniu" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
     </button>
 
-    <div id="meniu-panou" class="ascuns">
-      <div class="meniu-sectiune">
-        <span class="meniu-eticheta">Dificultate</span>
-        <div class="meniu-optiuni">
+    <div id="meniu-panou" hidden>
+      <div class="meniu-bloc">
+        <div class="meniu-titlu">Dificultate</div>
+        <div class="meniu-rand">
           <button type="button" id="dif-usor" class="activ">Ușor (15s)</button>
           <button type="button" id="dif-greu">Greu (8s)</button>
         </div>
       </div>
 
-      <div class="meniu-sectiune">
-        <span class="meniu-eticheta">Audio</span>
-        <button type="button" id="sunet-btn" class="meniu-actiune">🔊 Sunet: ON</button>
+      <div class="meniu-bloc">
+        <div class="meniu-titlu">Audio</div>
+        <button type="button" id="sunet-btn" class="meniu-buton">🔊 Sunet: ON</button>
       </div>
 
-      <div class="meniu-sectiune">
-        <span class="meniu-eticheta">Record personal</span>
+      <div class="meniu-bloc">
+        <div class="meniu-titlu">Record personal</div>
         <div id="record-text">Cel mai bun scor: 0</div>
-        <button type="button" id="reset-record-btn" class="meniu-actiune-secundara">Resetează recordul</button>
+        <button type="button" id="reset-record-btn" class="meniu-buton-mic">Resetează recordul</button>
       </div>
 
-      <div class="meniu-sectiune">
-        <span class="meniu-eticheta">Despre</span>
-        <p class="meniu-info">Melody — quiz interactiv de teorie muzicală. Răspunde înainte să expire timpul și deblochează rangul final.</p>
+      <div class="meniu-bloc">
+        <div class="meniu-titlu">Despre</div>
+        <p class="meniu-descriere">Melody — quiz de teorie muzicală. Răspunde la timp și vezi ce rang obții.</p>
       </div>
     </div>
   </div>
 
-  <div id="titlu">
-    <h1>🎵 Melody</h1>
-  </div>
+  <main id="aplicatie">
+    <header id="titlu">
+      <h1>🎵 Melody</h1>
+    </header>
 
-  <div id="bara-sus">
-    <div id="scor">Scor: 0</div>
-    <div id="timp" style="display: none;">⏱️ 15s</div>
-  </div>
-
-  <div id="continut">
-    <div id="zona-mascota">
-      <img
-        id="mascota-img"
-        src="mascota-normal.png"
-        data-normal="mascota-normal.png"
-        data-hover="mascota-pian.png"
-        alt="Mascota Melody"
-      >
-      <p id="reactie-mascota">Du cursorul peste mine ca să cânt la pian!</p>
+    <div id="bara-sus">
+      <div id="scor">Scor: 0</div>
+      <div id="timp" hidden>⏱️ 15s</div>
     </div>
 
-    <p id="text-start">Pregătit să înveți notele muzicale?</p>
+    <section id="continut">
+      <div id="zona-mascota">
+        <img id="mascota-img" src="mascota-normal.png" alt="Mascota Melody">
+        <p id="reactie-mascota">Du cursorul peste mine ca să cânt la pian!</p>
+      </div>
 
-    <div id="progres-container" style="display: none;">
-      <div id="bara-progres"></div>
-    </div>
+      <p id="text-start">Pregătit să înveți notele muzicale?</p>
 
-    <p id="numar-intrebare"></p>
-    <p id="intrebare"></p>
+      <div id="progres-container" hidden>
+        <div id="bara-progres"></div>
+      </div>
 
-    <button id="indiciu-btn" type="button" style="display: none;">💡 Indiciu</button>
-    <p id="indiciu-text"></p>
+      <p id="numar-intrebare"></p>
+      <p id="intrebare"></p>
 
-    <div id="raspunsuri"></div>
-    <p id="mesaj"></p>
-    <p id="rang-final"></p>
+      <button id="indiciu-btn" type="button" hidden>💡 Indiciu</button>
+      <p id="indiciu-text"></p>
 
-    <button id="urmatorul" type="button" style="display: none;">Următoarea întrebare</button>
-    <button id="reia-btn" type="button" style="display: none;">🔄 Joacă din nou</button>
-  </div>
+      <div id="raspunsuri"></div>
+      <p id="mesaj"></p>
+      <p id="rang-final"></p>
 
-  <button id="start" type="button">START JOC</button>
+      <button id="urmatorul" type="button" hidden>Următoarea întrebare</button>
+      <button id="reia-btn" type="button" hidden>🔄 Joacă din nou</button>
+    </section>
+
+    <button id="start" type="button">START JOC</button>
+  </main>
 
   <script src="script.js"></script>
 </body>
