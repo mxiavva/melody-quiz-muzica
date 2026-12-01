@@ -1,10 +1,19 @@
 let scor = 0;
 let indexCurent = 0;
 let raspunsDat = false;
+let durataIntrebare = 15;
 let timpRamas = 15;
 let intervalCronometru = null;
 let sunetActiv = true;
 let audioCtx = null;
+let recordPersonal = Number(localStorage.getItem("melodyRecord") || 0);
+
+const meniuBtn = document.getElementById("meniu-btn");
+const meniuPanou = document.getElementById("meniu-panou");
+const difUsorBtn = document.getElementById("dif-usor");
+const difGreuBtn = document.getElementById("dif-greu");
+const resetRecordBtn = document.getElementById("reset-record-btn");
+const recordText = document.getElementById("record-text");
 
 const butonStart = document.getElementById("start");
 const butonUrmatorul = document.getElementById("urmatorul");
@@ -64,12 +73,89 @@ const intrebari = [
   }
 ];
 
+let imgNormalSrc = "mascota-normal.png";
+let imgPianSrc = "mascota-pian.png";
+
+mascotaImg.addEventListener("error", function () {
+  if (mascotaImg.src.includes("mascota-normal.png")) {
+    imgNormalSrc = "mascota_normal.png";
+    mascotaImg.src = imgNormalSrc;
+  } else if (mascotaImg.src.includes("mascota-pian.png")) {
+    imgPianSrc = "mascota_piano.png";
+    mascotaImg.src = imgPianSrc;
+  }
+});
+
+mascotaImg.addEventListener("mouseenter", function () {
+  mascotaImg.src = imgPianSrc;
+  reactieMascota.textContent = "♪ La la la... la pian! ♪";
+  redaSunet("click");
+});
+
+mascotaImg.addEventListener("mouseleave", function () {
+  mascotaImg.src = imgNormalSrc;
+  reactieMascota.textContent = "Du cursorul peste mine ca să cânt la pian!";
+});
+
+function actualizeazaRecordText() {
+  recordText.textContent = "Cel mai bun scor: " + recordPersonal;
+}
+actualizeazaRecordText();
+
+meniuBtn.addEventListener("click", function (e) {
+  e.stopPropagation();
+  const vaFiDeschis = meniuPanou.hidden;
+  meniuPanou.hidden = !vaFiDeschis;
+  meniuBtn.setAttribute("aria-expanded", String(vaFiDeschis));
+  redaSunet("click");
+});
+
+document.addEventListener("click", function (e) {
+  if (!meniuPanou.hidden && !meniuPanou.contains(e.target) && !meniuBtn.contains(e.target)) {
+    meniuPanou.hidden = true;
+    meniuBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+difUsorBtn.addEventListener("click", function () {
+  durataIntrebare = 15;
+  difUsorBtn.classList.add("activ");
+  difGreuBtn.classList.remove("activ");
+  if (!raspunsDat && intervalCronometru) {
+    pornesteCronometru();
+  }
+  redaSunet("click");
+});
+
+difGreuBtn.addEventListener("click", function () {
+  durataIntrebare = 8;
+  difGreuBtn.classList.add("activ");
+  difUsorBtn.classList.remove("activ");
+  if (!raspunsDat && intervalCronometru) {
+    pornesteCronometru();
+  }
+  redaSunet("click");
+});
+
+resetRecordBtn.addEventListener("click", function () {
+  recordPersonal = 0;
+  localStorage.setItem("melodyRecord", "0");
+  actualizeazaRecordText();
+  redaSunet("click");
+});
+
+butonSunet.addEventListener("click", function () {
+  sunetActiv = !sunetActiv;
+  butonSunet.textContent = sunetActiv ? "🔊 Sunet: ON" : "🔇 Sunet: OFF";
+  if (sunetActiv) redaSunet("click");
+});
+
 function redaSunet(tip) {
   if (!sunetActiv) return;
   if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    audioCtx = new AudioContextClass();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioCtx = new AudioCtx();
   }
   if (audioCtx.state === "suspended") {
     audioCtx.resume();
@@ -83,8 +169,8 @@ function redaSunet(tip) {
   const acum = audioCtx.currentTime;
   if (tip === "corect") {
     osc.type = "sine";
-    osc.frequency.setValueAtTime(523.25, acum); // Do5
-    osc.frequency.setValueAtTime(659.25, acum + 0.1); // Mi5
+    osc.frequency.setValueAtTime(523.25, acum);
+    osc.frequency.setValueAtTime(659.25, acum + 0.1);
     gain.gain.setValueAtTime(0.14, acum);
     gain.gain.exponentialRampToValueAtTime(0.001, acum + 0.28);
     osc.start(acum);
@@ -107,24 +193,6 @@ function redaSunet(tip) {
   }
 }
 
-butonSunet.addEventListener("click", function () {
-  sunetActiv = !sunetActiv;
-  butonSunet.textContent = sunetActiv ? "🔊 Sunet: ON" : "🔇 Sunet: OFF";
-  if (sunetActiv) redaSunet("click");
-});
-
-// Schimbare imagine mascotă la hover
-mascotaImg.addEventListener("mouseenter", function () {
-  mascotaImg.src = mascotaImg.dataset.hover;
-  reactieMascota.textContent = "♪ La la la... la pian! ♪";
-  redaSunet("click");
-});
-
-mascotaImg.addEventListener("mouseleave", function () {
-  mascotaImg.src = mascotaImg.dataset.normal;
-  reactieMascota.textContent = "Du cursorul peste mine ca să cânt la pian!";
-});
-
 function opresteCronometru() {
   if (intervalCronometru) {
     clearInterval(intervalCronometru);
@@ -135,15 +203,15 @@ function opresteCronometru() {
 
 function pornesteCronometru() {
   opresteCronometru();
-  timpRamas = 15;
-  zonaTimp.style.display = "inline-block";
+  timpRamas = durataIntrebare;
+  zonaTimp.hidden = false;
   zonaTimp.textContent = "⏱️ " + timpRamas + "s";
 
   intervalCronometru = setInterval(function () {
     timpRamas--;
     zonaTimp.textContent = "⏱️ " + timpRamas + "s";
 
-    if (timpRamas <= 5 && timpRamas > 0) {
+    if (timpRamas <= 4 && timpRamas > 0) {
       zonaTimp.classList.add("alerta");
     }
 
@@ -151,7 +219,7 @@ function pornesteCronometru() {
       opresteCronometru();
       if (!raspunsDat) {
         raspunsDat = true;
-        butonIndiciu.style.display = "none";
+        butonIndiciu.hidden = true;
         const butoane = zonaRaspunsuri.querySelectorAll("button");
         butoane.forEach(function (b) {
           b.disabled = true;
@@ -162,7 +230,7 @@ function pornesteCronometru() {
           "Timpul a expirat! Răspunsul corect era: " + intrebare.variante[intrebare.corect];
         reactieMascota.textContent = "Nu-i nimic, data viitoare prindem ritmul!";
         redaSunet("gresit");
-        butonUrmatorul.style.display = "inline-block";
+        butonUrmatorul.hidden = false;
       }
     }
   }, 1000);
@@ -174,17 +242,17 @@ butonStart.addEventListener("click", function () {
   indexCurent = 0;
   zonaScor.textContent = "Scor: 0";
   zonaRang.textContent = "";
-  butonReia.style.display = "none";
-  butonStart.style.display = "none";
-  textStart.style.display = "none";
-  progresContainer.style.display = "block";
+  butonReia.hidden = true;
+  butonStart.hidden = true;
+  textStart.hidden = true;
+  progresContainer.hidden = false;
   afiseazaIntrebare();
 });
 
 butonIndiciu.addEventListener("click", function () {
   redaSunet("click");
   zonaIndiciu.textContent = intrebari[indexCurent].indiciu;
-  butonIndiciu.style.display = "none";
+  butonIndiciu.hidden = true;
 });
 
 butonUrmatorul.addEventListener("click", function () {
@@ -194,15 +262,24 @@ butonUrmatorul.addEventListener("click", function () {
     afiseazaIntrebare();
   } else {
     opresteCronometru();
-    zonaTimp.style.display = "none";
-    butonIndiciu.style.display = "none";
+    zonaTimp.hidden = true;
+    butonIndiciu.hidden = true;
     zonaIndiciu.textContent = "";
     baraProgres.style.width = "100%";
 
     zonaNumar.textContent = "";
     zonaIntrebare.textContent = "Ai terminat!";
     zonaRaspunsuri.innerHTML = "";
-    zonaMesaj.textContent = "Scor: " + scor + " din " + (intrebari.length * 10);
+
+    let mesajRecord = "";
+    if (scor > recordPersonal) {
+      recordPersonal = scor;
+      localStorage.setItem("melodyRecord", String(recordPersonal));
+      actualizeazaRecordText();
+      mesajRecord = " • Record nou!";
+    }
+
+    zonaMesaj.textContent = "Scor: " + scor + " din " + (intrebari.length * 10) + mesajRecord;
 
     if (scor >= 40) {
       zonaRang.textContent = "🎼 Rang: Maestro în devenire!";
@@ -215,8 +292,8 @@ butonUrmatorul.addEventListener("click", function () {
       reactieMascota.textContent = "Încearcă din nou — fiecare notă se învață pas cu pas!";
     }
 
-    butonUrmatorul.style.display = "none";
-    butonReia.style.display = "inline-block";
+    butonUrmatorul.hidden = true;
+    butonReia.hidden = false;
   }
 });
 
@@ -227,7 +304,7 @@ butonReia.addEventListener("click", function () {
   zonaScor.textContent = "Scor: 0";
   zonaRang.textContent = "";
   zonaMesaj.textContent = "";
-  butonReia.style.display = "none";
+  butonReia.hidden = true;
   afiseazaIntrebare();
 });
 
@@ -236,8 +313,8 @@ function afiseazaIntrebare() {
   zonaRaspunsuri.innerHTML = "";
   zonaMesaj.textContent = "";
   zonaIndiciu.textContent = "";
-  butonUrmatorul.style.display = "none";
-  butonIndiciu.style.display = "inline-block";
+  butonUrmatorul.hidden = true;
+  butonIndiciu.hidden = false;
 
   const procent = ((indexCurent + 1) / intrebari.length) * 100;
   baraProgres.style.width = procent + "%";
@@ -263,7 +340,7 @@ function verifica(alegere, butonApasat) {
   if (raspunsDat) return;
   raspunsDat = true;
   opresteCronometru();
-  butonIndiciu.style.display = "none";
+  butonIndiciu.hidden = true;
 
   const butoane = zonaRaspunsuri.querySelectorAll("button");
   butoane.forEach(function (b) {
@@ -289,5 +366,5 @@ function verifica(alegere, butonApasat) {
   }
 
   zonaScor.textContent = "Scor: " + scor;
-  butonUrmatorul.style.display = "inline-block";
+  butonUrmatorul.hidden = false;
 }
