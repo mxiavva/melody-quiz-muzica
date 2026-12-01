@@ -4,30 +4,101 @@ body {
   color: #2A2A2A;
   text-align: center;
   margin: 0;
+  padding: 16px;
 }
 
 #titlu {
-  font-family: Pacifico, cursive, sans-serif;
+  font-family: 'Pacifico', cursive, sans-serif;
   color: #2A2A2A;
-  padding: 20px;
+  padding: 10px 20px;
+}
+
+#titlu h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+#bara-sus {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 8px auto 14px;
+  max-width: 440px;
 }
 
 #scor {
-  padding: 14px;
-  font-size: 20px;
+  padding: 8px 14px;
+  font-size: 19px;
   font-weight: bold;
+}
+
+#timp {
+  background-color: white;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: bold;
+  color: #2A2A2A;
+  border: 2px solid #A9A9A9;
+}
+
+#timp.alerta {
+  color: #c0392b;
+  border-color: #e74c3c;
+  animation: puls 0.7s infinite alternate;
+}
+
+@keyframes puls {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+#sunet-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid #A9A9A9;
+  background-color: white;
+  color: #2A2A2A;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 #continut {
   background-color: white;
   border-radius: 16px;
-  padding: 32px;
-  margin: 16px auto;
-  max-width: 420px;
+  padding: 26px 28px;
+  margin: 12px auto;
+  max-width: 430px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
-#mascota {
-  font-size: 32px;
+#zona-mascota {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+#mascota-img {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+#mascota-img:hover {
+  transform: scale(1.06);
+}
+
+#reactie-mascota {
+  font-size: 13px;
+  color: #666666;
+  margin: 6px 0 0;
+  min-height: 18px;
 }
 
 #progres-container {
@@ -49,11 +120,36 @@ body {
 #numar-intrebare {
   font-size: 14px;
   color: #666666;
+  margin: 8px 0 4px;
 }
 
 #intrebare {
   font-size: 19px;
   font-weight: bold;
+  margin: 6px 0 12px;
+}
+
+#indiciu-btn {
+  padding: 6px 14px;
+  font-size: 14px;
+  background-color: #f4f4f4;
+  color: #2A2A2A;
+  border: 1.5px solid #A9A9A9;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+#indiciu-btn:hover {
+  background-color: #eaeaea;
+}
+
+#indiciu-text {
+  font-size: 14px;
+  font-style: italic;
+  color: #444444;
+  margin: 4px 0 10px;
+  min-height: 18px;
 }
 
 #start {
@@ -65,22 +161,46 @@ body {
   font-size: 20px;
   font-weight: bold;
   cursor: pointer;
+  margin-top: 8px;
+}
+
+#start:hover {
+  background-color: #969696;
 }
 
 #raspunsuri button {
   display: block;
-  width: 80%;
+  width: 85%;
   margin: 8px auto;
-  padding: 10px 24px;
+  padding: 10px 20px;
   background-color: white;
+  color: #2A2A2A;
   border: 2px solid #A9A9A9;
   border-radius: 8px;
   font-size: 16px;
   cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
-#urmatorul {
-  margin-top: 14px;
+#raspunsuri button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background-color: #f7f7f7;
+}
+
+#mesaj {
+  font-weight: bold;
+  margin: 10px 0 4px;
+}
+
+#rang-final {
+  font-size: 16px;
+  color: #2A2A2A;
+  margin: 4px 0 10px;
+}
+
+#urmatorul,
+#reia-btn {
+  margin-top: 10px;
   padding: 10px 22px;
   background-color: #A9A9A9;
   color: white;
@@ -89,4 +209,9 @@ body {
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+}
+
+#urmatorul:hover,
+#reia-btn:hover {
+  background-color: #969696;
 }
