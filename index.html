@@ -2,19 +2,37 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Melody</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div id="titlu">
-    <h1>🎹 Melody</h1>
+    <h1>🎵 Melody</h1>
   </div>
 
-  <div id="scor">🎵 Scor: 0</div>
+  <div id="bara-sus">
+    <div id="scor">Scor: 0</div>
+    <div id="timp" style="display: none;">⏱️ 15s</div>
+    <button id="sunet-btn" type="button">🔊 Sunet: ON</button>
+  </div>
 
   <div id="continut">
-    <div id="mascota">🎹🎼</div>
+    <div id="zona-mascota">
+      <img
+        id="mascota-img"
+        src="mascota-normal.png"
+        data-normal="mascota-normal.png"
+        data-hover="mascota-pian.png"
+        alt="Mascota Melody"
+      >
+      <p id="reactie-mascota">Du cursorul peste mine ca să cânt la pian!</p>
+    </div>
+
     <p id="text-start">Pregătit să înveți notele muzicale?</p>
 
     <div id="progres-container" style="display: none;">
@@ -23,12 +41,19 @@
 
     <p id="numar-intrebare"></p>
     <p id="intrebare"></p>
+
+    <button id="indiciu-btn" type="button" style="display: none;">💡 Indiciu</button>
+    <p id="indiciu-text"></p>
+
     <div id="raspunsuri"></div>
     <p id="mesaj"></p>
-    <button id="urmatorul" style="display: none;">Următoarea întrebare</button>
+    <p id="rang-final"></p>
+
+    <button id="urmatorul" type="button" style="display: none;">Următoarea întrebare</button>
+    <button id="reia-btn" type="button" style="display: none;">🔄 Joacă din nou</button>
   </div>
 
-  <button id="start">START JOC</button>
+  <button id="start" type="button">START JOC</button>
 
   <script src="script.js"></script>
 </body>
