@@ -6,6 +6,8 @@ const butonStart = document.getElementById("start");
 const butonUrmatorul = document.getElementById("urmatorul");
 const zonaScor = document.getElementById("scor");
 const textStart = document.getElementById("text-start");
+const progresContainer = document.getElementById("progres-container");
+const baraProgres = document.getElementById("bara-progres");
 const zonaNumar = document.getElementById("numar-intrebare");
 const zonaIntrebare = document.getElementById("intrebare");
 const zonaRaspunsuri = document.getElementById("raspunsuri");
@@ -46,6 +48,7 @@ const intrebari = [
 butonStart.addEventListener("click", function () {
   butonStart.style.display = "none";
   textStart.style.display = "none";
+  progresContainer.style.display = "block";
   afiseazaIntrebare();
 });
 
@@ -67,6 +70,9 @@ function afiseazaIntrebare() {
   zonaRaspunsuri.innerHTML = "";
   zonaMesaj.textContent = "";
   butonUrmatorul.style.display = "none";
+
+  const procent = ((indexCurent + 1) / intrebari.length) * 100;
+  baraProgres.style.width = procent + "%";
 
   const intrebare = intrebari[indexCurent];
   zonaNumar.textContent = "Întrebarea " + (indexCurent + 1) + " din " + intrebari.length;
