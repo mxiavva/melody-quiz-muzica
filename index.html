@@ -11,6 +11,51 @@
 </head>
 <body>
 
+  <!-- Elemente decorative discrete pe fundal -->
+  <div class="fundal-muzical" aria-hidden="true">
+    <span class="nota n1">♪</span>
+    <span class="nota n2">♫</span>
+    <span class="nota n3">𝄞</span>
+    <span class="nota n4">♩</span>
+    <span class="nota n5">♪</span>
+    <span class="nota n6">♫</span>
+  </div>
+
+  <!-- Buton meniu cu trei liniute + panou -->
+  <div id="meniu-wrapper">
+    <button id="meniu-btn" type="button" aria-label="Deschide meniul" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div id="meniu-panou" class="ascuns">
+      <div class="meniu-sectiune">
+        <span class="meniu-eticheta">Dificultate</span>
+        <div class="meniu-optiuni">
+          <button type="button" id="dif-usor" class="activ">Ușor (15s)</button>
+          <button type="button" id="dif-greu">Greu (8s)</button>
+        </div>
+      </div>
+
+      <div class="meniu-sectiune">
+        <span class="meniu-eticheta">Audio</span>
+        <button type="button" id="sunet-btn" class="meniu-actiune">🔊 Sunet: ON</button>
+      </div>
+
+      <div class="meniu-sectiune">
+        <span class="meniu-eticheta">Record personal</span>
+        <div id="record-text">Cel mai bun scor: 0</div>
+        <button type="button" id="reset-record-btn" class="meniu-actiune-secundara">Resetează recordul</button>
+      </div>
+
+      <div class="meniu-sectiune">
+        <span class="meniu-eticheta">Despre</span>
+        <p class="meniu-info">Melody — quiz interactiv de teorie muzicală. Răspunde înainte să expire timpul și deblochează rangul final.</p>
+      </div>
+    </div>
+  </div>
+
   <div id="titlu">
     <h1>🎵 Melody</h1>
   </div>
@@ -18,7 +63,6 @@
   <div id="bara-sus">
     <div id="scor">Scor: 0</div>
     <div id="timp" style="display: none;">⏱️ 15s</div>
-    <button id="sunet-btn" type="button">🔊 Sunet: ON</button>
   </div>
 
   <div id="continut">
