@@ -94,7 +94,7 @@ mascotaImg.addEventListener("mouseenter", function () {
 
 mascotaImg.addEventListener("mouseleave", function () {
   mascotaImg.src = imgNormalSrc;
-  reactieMascota.textContent = "Du cursorul peste mine ca să cânt la pian!";
+  reactieMascota.textContent = "Du cursorul peste mine pentru a cânta la pian!";
 });
 
 function actualizeazaRecordText() {
