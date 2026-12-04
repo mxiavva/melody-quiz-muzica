@@ -88,7 +88,7 @@ mascotaImg.addEventListener("error", function () {
 
 mascotaImg.addEventListener("mouseenter", function () {
   mascotaImg.src = imgPianSrc;
-  reactieMascota.textContent = "♪ La la la... la pian! ♪";
+  reactieMascota.textContent = "♪ La la la...! ♪";
   redaSunet("click");
 });
 
