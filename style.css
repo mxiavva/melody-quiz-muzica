@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  padding: 16px;
+  padding: 0 14px 32px;
   min-height: 100vh;
   background-color: #D3D3D3;
   background-image: linear-gradient(160deg, #dcdcdc 0%, #c9c9c9 100%);
@@ -15,6 +15,7 @@ body {
   position: relative;
 }
 
+/* Note decorative pe fundal */
 .fundal-decor {
   position: fixed;
   inset: 0;
@@ -29,75 +30,116 @@ body {
   animation: miscaNota 14s ease-in-out infinite;
 }
 
-.n1 { top: 8%; left: 7%; font-size: 64px; animation-delay: 0s; }
-.n2 { top: 20%; right: 9%; font-size: 72px; animation-delay: -3s; }
-.n3 { bottom: 16%; left: 10%; font-size: 84px; animation-delay: -6s; }
-.n4 { bottom: 10%; right: 8%; font-size: 58px; animation-delay: -9s; }
-.n5 { top: 52%; left: 4%; font-size: 48px; animation-delay: -4s; }
-.n6 { top: 58%; right: 4%; font-size: 54px; animation-delay: -7s; }
+.n1 { top: 12%; left: 6%; font-size: 62px; animation-delay: 0s; }
+.n2 { top: 22%; right: 8%; font-size: 70px; animation-delay: -3s; }
+.n3 { bottom: 16%; left: 9%; font-size: 80px; animation-delay: -6s; }
+.n4 { bottom: 10%; right: 7%; font-size: 56px; animation-delay: -9s; }
+.n5 { top: 54%; left: 4%; font-size: 46px; animation-delay: -4s; }
+.n6 { top: 60%; right: 4%; font-size: 52px; animation-delay: -7s; }
 
 @keyframes miscaNota {
   0%, 100% { transform: translateY(0) rotate(-4deg); }
   50% { transform: translateY(-14px) rotate(5deg); }
 }
 
-#meniu-container {
-  position: fixed;
-  top: 16px;
-  left: 16px;
+/* Bara de navigare */
+#navbar {
+  position: sticky;
+  top: 10px;
   z-index: 30;
-  text-align: left;
+  max-width: 780px;
+  margin: 12px auto 6px;
+  padding: 8px 12px;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 2px solid #A9A9A9;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 #meniu-btn {
-  width: 44px;
-  height: 44px;
+  display: none;
+  width: 40px;
+  height: 40px;
   background-color: #ffffff;
-  border: 2px solid #A9A9A9;
-  border-radius: 10px;
-  display: flex;
+  border: 1.5px solid #A9A9A9;
+  border-radius: 9px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-}
-
-#meniu-btn:hover {
-  background-color: #f4f4f4;
+  flex-shrink: 0;
 }
 
 #meniu-btn span {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 2.5px;
   background-color: #2A2A2A;
   border-radius: 2px;
 }
 
+#nav-linkuri {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  background-color: transparent;
+  color: #2A2A2A;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-tab:hover {
+  background-color: #efefef;
+}
+
+.nav-tab.activ {
+  background-color: #2A2A2A;
+  color: #ffffff;
+}
+
+#sunet-btn {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 9px;
+  border: 1.5px solid #A9A9A9;
+  background-color: #f6f6f6;
+  color: #2A2A2A;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Panou dropdown mobil */
 #meniu-panou {
-  margin-top: 8px;
-  width: 245px;
+  position: fixed;
+  top: 68px;
+  left: 14px;
+  z-index: 40;
+  width: 230px;
   background-color: #ffffff;
   border: 2px solid #A9A9A9;
   border-radius: 14px;
-  padding: 12px 14px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 
 #meniu-panou[hidden] {
   display: none;
-}
-
-.meniu-bloc {
-  padding: 8px 0;
-  border-bottom: 1px solid #eeeeee;
-}
-
-.meniu-bloc:last-child {
-  border-bottom: none;
-  padding-bottom: 2px;
 }
 
 .meniu-titlu {
@@ -108,65 +150,38 @@ body {
   margin-bottom: 6px;
 }
 
-.meniu-rand {
-  display: flex;
-  gap: 6px;
-}
-
-.meniu-rand button {
-  flex: 1;
-  padding: 6px 8px;
-  font-size: 13px;
-  font-weight: bold;
-  border-radius: 7px;
-  border: 1.5px solid #A9A9A9;
-  background-color: #ffffff;
-  color: #2A2A2A;
-  cursor: pointer;
-}
-
-.meniu-rand button.activ {
-  background-color: #2A2A2A;
-  color: #ffffff;
-  border-color: #2A2A2A;
-}
-
-.meniu-buton {
+.meniu-nav-item {
+  display: block;
   width: 100%;
-  padding: 7px 10px;
-  font-size: 14px;
+  text-align: left;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  font-size: 15px;
   font-weight: bold;
+  border: none;
   border-radius: 8px;
-  border: 1.5px solid #A9A9A9;
-  background-color: #f6f6f6;
+  background-color: transparent;
   color: #2A2A2A;
   cursor: pointer;
 }
 
-.meniu-buton-mic {
-  margin-top: 6px;
-  width: 100%;
-  padding: 5px 8px;
-  font-size: 12px;
-  border-radius: 7px;
-  border: 1px solid #cccccc;
-  background-color: #ffffff;
-  color: #555555;
-  cursor: pointer;
+.meniu-nav-item:hover {
+  background-color: #f0f0f0;
 }
 
-#record-text {
-  font-size: 14px;
-  font-weight: bold;
+.meniu-separator {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 8px 0;
 }
 
-.meniu-descriere {
-  margin: 0;
+#record-meniu {
   font-size: 13px;
-  line-height: 1.35;
-  color: #555555;
+  font-weight: bold;
+  color: #444444;
 }
 
+/* Continut principal */
 #aplicatie {
   position: relative;
   z-index: 1;
@@ -175,34 +190,46 @@ body {
 #titlu {
   font-family: 'Pacifico', cursive, sans-serif;
   color: #2A2A2A;
-  padding: 10px 20px;
+  padding: 10px 12px 4px;
 }
 
 #titlu h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: 38px;
+}
+
+.subtitlu {
+  font-family: Calibri, sans-serif;
+  margin: 4px 0 6px;
+  font-size: 16px;
+  color: #4a4a4a;
 }
 
 #bara-sus {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin: 6px auto 12px;
-  max-width: 440px;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px auto 12px;
+  max-width: 480px;
 }
 
-#scor {
+#scor,
+#nivel-curent-badge {
+  background-color: rgba(255, 255, 255, 0.85);
   padding: 6px 14px;
-  font-size: 19px;
+  border-radius: 10px;
+  font-size: 17px;
   font-weight: bold;
+  border: 1.5px solid #b5b5b5;
 }
 
 #timp {
   background-color: #ffffff;
   padding: 6px 14px;
   border-radius: 10px;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: bold;
   color: #2A2A2A;
   border: 2px solid #A9A9A9;
@@ -219,18 +246,35 @@ body {
   to { transform: scale(1.07); }
 }
 
-#continut {
+.card-principal {
   background-color: #ffffff;
   border-radius: 16px;
   padding: 24px 26px;
   margin: 10px auto;
-  max-width: 430px;
+  max-width: 480px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
 }
 
+.card-lat {
+  max-width: 720px;
+  text-align: left;
+}
+
+.card-lat h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.intro-sectiune {
+  text-align: center;
+  color: #555555;
+  margin-bottom: 16px;
+}
+
+/* Mascota */
 #mascota-img {
-  width: 145px;
-  height: 145px;
+  width: 140px;
+  height: 140px;
   object-fit: contain;
   background: transparent;
   cursor: pointer;
@@ -246,10 +290,51 @@ body {
 #reactie-mascota {
   font-size: 13px;
   color: #666666;
-  margin: 6px 0 8px;
+  margin: 6px 0 10px;
   min-height: 18px;
 }
 
+/* Selector dificultate */
+#selector-nivel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.nivel-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 2px solid #b8b8b8;
+  background-color: #f9f9f9;
+  color: #2A2A2A;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+
+.nivel-btn span {
+  font-size: 12px;
+  font-weight: normal;
+  color: #555555;
+}
+
+.nivel-btn.activ {
+  background-color: #2A2A2A;
+  color: #ffffff;
+  border-color: #2A2A2A;
+}
+
+.nivel-btn.activ span {
+  color: #e0e0e0;
+}
+
+/* Progres si intrebari */
 #progres-container {
   width: 100%;
   height: 12px;
@@ -299,9 +384,9 @@ body {
 
 #raspunsuri button {
   display: block;
-  width: 85%;
+  width: 90%;
   margin: 8px auto;
-  padding: 10px 18px;
+  padding: 11px 16px;
   background-color: #ffffff;
   color: #2A2A2A;
   border: 2px solid #A9A9A9;
@@ -321,27 +406,166 @@ body {
   margin: 10px 0 4px;
 }
 
+#explicatie-raspuns {
+  font-size: 14px;
+  color: #444444;
+  margin: 4px 0 6px;
+}
+
 #rang-final {
   font-size: 16px;
-  margin: 4px 0 10px;
+  font-weight: bold;
+  margin: 6px 0 10px;
+}
+
+.butoane-final {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 #start,
 #urmatorul,
-#reia-btn {
-  padding: 12px 28px;
-  background-color: #A9A9A9;
+#reia-btn,
+#vezi-clasament-btn,
+.btn-secundar {
+  padding: 12px 24px;
+  background-color: #2A2A2A;
   color: #ffffff;
   border: none;
   border-radius: 10px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 #start:hover,
 #urmatorul:hover,
-#reia-btn:hover {
-  background-color: #969696;
+#reia-btn:hover,
+#vezi-clasament-btn:hover,
+.btn-secundar:hover {
+  background-color: #444444;
+}
+
+/* Sectiune Teorie */
+.teorie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.teorie-card {
+  background-color: #f8f8f8;
+  border: 1.5px solid #dcdcdc;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.teorie-card h3 {
+  margin-top: 0;
+  font-size: 17px;
+  color: #2A2A2A;
+}
+
+.teorie-card p,
+.teorie-card li {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.teorie-card ul {
+  padding-left: 18px;
+  margin-bottom: 0;
+}
+
+/* Clasament */
+#lista-clasament-wrapper {
+  overflow-x: auto;
+}
+
+#tabel-clasament {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+#tabel-clasament th,
+#tabel-clasament td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e2e2e2;
+  text-align: center;
+}
+
+#tabel-clasament th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+#clasament-gol {
+  text-align: center;
+  color: #666666;
+  padding: 14px 0;
+}
+
+.btn-pericol {
+  padding: 9px 16px;
+  background-color: #ffffff;
+  color: #b03a2e;
+  border: 1.5px solid #e6b0aa;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-pericol:hover {
+  background-color: #fdf2f2;
+}
+
+/* Despre */
+.lista-despre li {
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+.autor-nota {
+  margin-top: 16px;
+  font-weight: bold;
+  text-align: center;
+  color: #444444;
+}
+
+/* Responsive pentru telefon */
+@media (max-width: 640px) {
+  #meniu-btn {
+    display: flex;
+  }
+
+  #nav-linkuri {
+    display: none;
+  }
+
+  #titlu h1 {
+    font-size: 32px;
+  }
+
+  #selector-nivel {
+    grid-template-columns: 1fr;
+  }
+
+  .teorie-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-principal {
+    padding: 18px 16px;
+  }
+
+  #raspunsuri button {
+    width: 100%;
+  }
 }
