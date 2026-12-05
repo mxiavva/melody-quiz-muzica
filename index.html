@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Melody</title>
+  <title>Melody – Quiz &amp; Teorie Muzicală</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
@@ -20,77 +20,187 @@
     <span class="nota n6">♫</span>
   </div>
 
-  <div id="meniu-container">
-    <button id="meniu-btn" type="button" aria-label="Meniu" aria-expanded="false">
+  <!-- Bara de navigare + buton meniu cu trei liniute -->
+  <nav id="navbar" aria-label="Navigare principală">
+    <button id="meniu-btn" type="button" aria-label="Deschide meniul" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
     </button>
 
-    <div id="meniu-panou" hidden>
-      <div class="meniu-bloc">
-        <div class="meniu-titlu">Dificultate</div>
-        <div class="meniu-rand">
-          <button type="button" id="dif-usor" class="activ">Ușor (15s)</button>
-          <button type="button" id="dif-greu">Greu (8s)</button>
-        </div>
-      </div>
-
-      <div class="meniu-bloc">
-        <div class="meniu-titlu">Audio</div>
-        <button type="button" id="sunet-btn" class="meniu-buton">🔊 Sunet: ON</button>
-      </div>
-
-      <div class="meniu-bloc">
-        <div class="meniu-titlu">Record personal</div>
-        <div id="record-text">Cel mai bun scor: 0</div>
-        <button type="button" id="reset-record-btn" class="meniu-buton-mic">Resetează recordul</button>
-      </div>
-
-      <div class="meniu-bloc">
-        <div class="meniu-titlu">Despre</div>
-        <p class="meniu-descriere">Melody — quiz de teorie muzicală. Răspunde la timp și vezi ce rang obții.</p>
-      </div>
+    <div id="nav-linkuri">
+      <button type="button" class="nav-tab activ" data-sectiune="sectiune-quiz">🎯 Quiz</button>
+      <button type="button" class="nav-tab" data-sectiune="sectiune-teorie">📖 Teorie / Help</button>
+      <button type="button" class="nav-tab" data-sectiune="sectiune-clasament">🏆 Clasament</button>
+      <button type="button" class="nav-tab" data-sectiune="sectiune-despre">ℹ️ Despre</button>
     </div>
+
+    <button id="sunet-btn" type="button" title="Activează sau oprește sunetul">🔊 Sunet: ON</button>
+  </nav>
+
+  <!-- Panou mobil / rapid pentru meniul cu trei liniute -->
+  <div id="meniu-panou" hidden>
+    <div class="meniu-titlu">Navigare</div>
+    <button type="button" class="meniu-nav-item" data-sectiune="sectiune-quiz">🎯 Quiz</button>
+    <button type="button" class="meniu-nav-item" data-sectiune="sectiune-teorie">📖 Teorie / Help</button>
+    <button type="button" class="meniu-nav-item" data-sectiune="sectiune-clasament">🏆 Clasament</button>
+    <button type="button" class="meniu-nav-item" data-sectiune="sectiune-despre">ℹ️ Despre</button>
+    <hr class="meniu-separator">
+    <div id="record-meniu">Record personal: 0 pct</div>
   </div>
 
   <main id="aplicatie">
     <header id="titlu">
       <h1>🎵 Melody</h1>
+      <p class="subtitlu">Învață bazele teoriei muzicale pas cu pas</p>
     </header>
 
-    <div id="bara-sus">
-      <div id="scor">Scor: 0</div>
-      <div id="timp" hidden>⏱️ 15s</div>
-    </div>
-
-    <section id="continut">
-      <div id="zona-mascota">
-        <img id="mascota-img" src="mascota-normal.png" alt="Mascota Melody">
-        <p id="reactie-mascota">Du cursorul peste mine ca să cânt la pian!</p>
+    <!-- SECTIUNEA 1: QUIZ -->
+    <section id="sectiune-quiz" class="pagina-sectiune">
+      <div id="bara-sus">
+        <div id="scor">Scor: 0</div>
+        <div id="nivel-curent-badge">Nivel: Ușor</div>
+        <div id="timp" hidden>⏱️ 15s</div>
       </div>
 
-      <p id="text-start">Pregătit să înveți notele muzicale?</p>
+      <div id="continut" class="card-principal">
+        <div id="zona-mascota">
+          <img id="mascota-img" src="mascota-normal.png" alt="Mascota Melody">
+          <p id="reactie-mascota">Du cursorul peste mine ca să cânt la pian!</p>
+        </div>
 
-      <div id="progres-container" hidden>
-        <div id="bara-progres"></div>
+        <!-- Ecran initial alegere nivel -->
+        <div id="ecran-start">
+          <p id="text-start">Alege nivelul de dificultate și începe testul:</p>
+          <div id="selector-nivel" role="group" aria-label="Alege nivelul de dificultate">
+            <button type="button" class="nivel-btn activ" data-nivel="usor">
+              🌱 Ușor
+              <span>6 întrebări • 15s</span>
+            </button>
+            <button type="button" class="nivel-btn" data-nivel="mediu">
+              🎵 Mediu
+              <span>6 întrebări • 12s</span>
+            </button>
+            <button type="button" class="nivel-btn" data-nivel="greu">
+              🎼 Greu
+              <span>6 întrebări • 8s</span>
+            </button>
+          </div>
+          <button id="start" type="button">START JOC</button>
+        </div>
+
+        <!-- Ecran intrebari -->
+        <div id="ecran-joc" hidden>
+          <div id="progres-container">
+            <div id="bara-progres"></div>
+          </div>
+
+          <p id="numar-intrebare"></p>
+          <p id="intrebare"></p>
+
+          <button id="indiciu-btn" type="button">💡 Indiciu</button>
+          <p id="indiciu-text"></p>
+
+          <div id="raspunsuri"></div>
+          <p id="mesaj"></p>
+          <p id="explicatie-raspuns"></p>
+          <p id="rang-final"></p>
+
+          <div class="butoane-final">
+            <button id="urmatorul" type="button" hidden>Următoarea întrebare</button>
+            <button id="reia-btn" type="button" hidden>🔄 Joacă din nou</button>
+            <button id="vezi-clasament-btn" type="button" hidden>🏆 Vezi clasamentul</button>
+          </div>
+        </div>
       </div>
-
-      <p id="numar-intrebare"></p>
-      <p id="intrebare"></p>
-
-      <button id="indiciu-btn" type="button" hidden>💡 Indiciu</button>
-      <p id="indiciu-text"></p>
-
-      <div id="raspunsuri"></div>
-      <p id="mesaj"></p>
-      <p id="rang-final"></p>
-
-      <button id="urmatorul" type="button" hidden>Următoarea întrebare</button>
-      <button id="reia-btn" type="button" hidden>🔄 Joacă din nou</button>
     </section>
 
-    <button id="start" type="button">START JOC</button>
+    <!-- SECTIUNEA 2: TEORIE / HELP -->
+    <section id="sectiune-teorie" class="pagina-sectiune" hidden>
+      <div class="card-principal card-lat">
+        <h2>📖 Ghid de Teorie Muzicală</h2>
+        <p class="intro-sectiune">Recapitulează noțiunile esențiale înainte să începi quiz-ul:</p>
+
+        <div class="teorie-grid">
+          <article class="teorie-card">
+            <h3>1. Notele muzicale și gama Do major</h3>
+            <p>În muzică există <strong>7 note de bază</strong>: <em>Do, Re, Mi, Fa, Sol, La, Si</em>. O gamă este o succesiune ordonată de 8 sunete (nota de pornire se repetă la octavă: Do–Do). Gama <strong>Do major</strong> nu are niciun diez (♯) și niciun bemol (♭).</p>
+          </article>
+
+          <article class="teorie-card">
+            <h3>2. Portativul și cheile muzicale</h3>
+            <p><strong>Portativul</strong> este format din <strong>5 linii orizontale</strong> și <strong>4 spații</strong>, numerotate mereu de jos în sus.</p>
+            <ul>
+              <li><strong>Cheia Sol (cheia de violină):</strong> se începe pe <em>a doua linie</em> de jos și este folosită pentru sunetele înalte (acute).</li>
+              <li><strong>Cheia Fa (cheia de bas):</strong> începe pe <em>a patra linie</em> și este folosită pentru sunetele grave (joase).</li>
+            </ul>
+          </article>
+
+          <article class="teorie-card">
+            <h3>3. Duratele notelor și măsurile</h3>
+            <p>Fiecare notă arată cât durează un sunet (în măsura de 4/4):</p>
+            <ul>
+              <li><strong>Nota întreagă:</strong> 4 timpi</li>
+              <li><strong>Doimea:</strong> 2 timpi</li>
+              <li><strong>Pătrimea:</strong> 1 timp</li>
+              <li><strong>Optimea:</strong> 1/2 dintr-un timp</li>
+            </ul>
+          </article>
+
+          <article class="teorie-card">
+            <h3>4. Semne de alterație, repetiție și nuanțe</h3>
+            <ul>
+              <li><strong>Diezul (♯):</strong> urcă nota cu un semiton; <strong>Bemolul (♭):</strong> coboară nota cu un semiton; <strong>Becarul (♮):</strong> anulează alterația.</li>
+              <li><strong>Semnul de repetiție:</strong> două puncte înaintea unei bare duble indică reluarea fragmentului.</li>
+              <li><strong>Nuanțe (dinamică):</strong> <em>p (piano)</em> = încet, <em>mf (mezzoforte)</em> = potrivit de tare, <em>f (forte)</em> = tare.</li>
+            </ul>
+          </article>
+        </div>
+
+        <button type="button" class="btn-secundar" id="mergi-la-quiz-btn">🎯 Mergi la Quiz</button>
+      </div>
+    </section>
+
+    <!-- SECTIUNEA 3: CLASAMENT -->
+    <section id="sectiune-clasament" class="pagina-sectiune" hidden>
+      <div class="card-principal card-lat">
+        <h2>🏆 Clasament &amp; Istoric Scoruri</h2>
+        <p id="rezumat-record" class="intro-sectiune">Cel mai bun scor salvat: 0 puncte</p>
+
+        <div id="lista-clasament-wrapper">
+          <table id="tabel-clasament">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nivel</th>
+                <th>Scor</th>
+                <th>Rang</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody id="corp-clasament"></tbody>
+          </table>
+          <p id="clasament-gol">Nu există încă scoruri salvate. Joacă o rundă pentru a apărea în clasament!</p>
+        </div>
+
+        <button type="button" class="btn-pericol" id="reset-clasament-btn">🗑️ Șterge istoricul scorurilor</button>
+      </div>
+    </section>
+
+    <!-- SECTIUNEA 4: DESPRE -->
+    <section id="sectiune-despre" class="pagina-sectiune" hidden>
+      <div class="card-principal card-lat">
+        <h2>ℹ️ Despre aplicația Melody</h2>
+        <p><strong>Melody</strong> este o aplicație web interactivă creată pentru elevii și începătorii care vor să își testeze și să își fixeze cunoștințele de bază din teoria muzicală.</p>
+        <ul class="lista-despre">
+          <li><strong>3 niveluri de dificultate:</strong> Ușor, Mediu și Greu (18 întrebări în total).</li>
+          <li><strong>Secțiune de teorie:</strong> explicații rapide despre portativ, chei, durate și semne muzicale.</li>
+          <li><strong>Feedback audio și vizual:</strong> sunete generate prin Web Audio API, indicii, bară de progres și mascotă interactivă.</li>
+          <li><strong>Salvare locală:</strong> scorurile și recordul personal rămân salvate în browser prin <code>localStorage</code>.</li>
+        </ul>
+        <p class="autor-nota">Realizat de Anna Maria Mihellis • Clasa a XI-a C</p>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
